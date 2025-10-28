@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your tasks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+</head>
+<style>
+  body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(135deg,#f6d365,#fda085);
+      display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+      min-height:100vh;padding:20px;
+    }
+    .container{
+      width:90%;max-width:900px;
+      background:#fff;border-radius:15px;box-shadow:0 8px 25px rgba(0,0,0,0.15);
+      padding:25px;margin-top:30px;
+    }
+    h1{text-align:center;color:#333;margin-bottom:20px;}
+    textarea{
+      width:100%;min-height:150px;padding:10px;border-radius:10px;border:1px solid #ccc;
+      resize:vertical;font-family:inherit;font-size:15px;
+    }
+    .btn{
+      background:linear-gradient(90deg,#6c63ff,#00d4ff);
+      color:white;padding:10px 18px;border:none;border-radius:8px;
+      cursor:pointer;font-weight:600;margin-top:10px;
+    }
+    .btn:hover{opacity:0.9;}
+    table{
+      width:100%;border-collapse:collapse;margin-top:20px;
+    }
+    th,td{
+      border:1px solid #ddd;padding:10px;text-align:left;
+    }
+    th{background:#6c63ff;color:white;}
+    tr:nth-child(even){background:#f9f9f9;}
+    .action-btn{
+      padding:6px 12px;border:none;border-radius:6px;cursor:pointer;font-size:14px;
+    }
+    .update{background:#00d4ff;color:white;}
+    .delete{background:#ff6b6b;color:white;}
+</style>
+    
+<body>
+    <table id="notesTable">
+      <thead>
+        <tr>
+          <th>Note</th>
+          <th>Saved Time</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+       
+      </tbody>
+    </table>
+  </div>
+<a href="{{ url_for('mainpage') }}" class="btn">⬅ Back</a>
+
+<script>
+  const notesTable = document.querySelector('#notesTable tbody');
+  let notes = JSON.parse(localStorage.getItem('notesData')) || [];
+
+  function displayNotes() {
+    notesTable.innerHTML = '';
+    notes.forEach((note, index) => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${note.text}</td>
+        <td>${note.time}</td>
+        <td>
+          <button class="action-btn update" onclick="updateNote(${index})">Update</button>
+          <button class="action-btn delete" onclick="deleteNote(${index})">Delete</button>
+        </td>
+      `;
+      notesTable.appendChild(row);
+    });
+  }
+
+  function deleteNote(index) {
+    if (confirm('Delete this note?')) {
+      notes.splice(index, 1);
+      localStorage.setItem('notesData', JSON.stringify(notes));
+      displayNotes();
+    }
+  }
+
+  function updateNote(index) {
+    const newText = prompt('Edit your note:', notes[index].text);
+    if (newText !== null && newText.trim() !== '') {
+      notes[index].text = newText.trim();
+      notes[index].time = new Date().toLocaleString();
+      localStorage.setItem('notesData', JSON.stringify(notes));
+      displayNotes();
+    }
+  }
+
+  displayNotes();
+</script>
+
+</body>
+</html>
